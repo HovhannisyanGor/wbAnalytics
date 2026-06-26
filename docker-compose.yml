@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: wb_postgres
+    environment:
+      POSTGRES_USER: wb
+      POSTGRES_PASSWORD: wb
+      POSTGRES_DB: wb
+    ports:
+      - "5432:5432"
+    volumes:
+      - wb_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wb -d wb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: wb_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  wb_pgdata:
